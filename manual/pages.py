@@ -24,6 +24,8 @@ def build(out):
         return match[0]
 
     page = (ROOT / "assembly.html").read_text()
+    icon = '<link rel="icon" href="docs/icon.svg" type="image/svg+xml">'
+    page = page.replace("<title>", icon + "\n<title>", 1)
     # Links inside the page's JSON data have escaped quotes.
     page = re.sub(r'((?:href|src)=\\?")(?!https?:|[?#])([^"\\]+)', publish, page)
     (out / "index.html").write_text(page)
