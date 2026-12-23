@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenLM · Assembly manual</title>
+<style>
+:root{color-scheme:light;--ink:#172e30;--green:#00634f;--muted:#4e6664;--line:#c8d5cf;--bg:#f8f9f4;--paper:#eff3eb;--cu:#ad542b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Inter',system-ui,sans-serif}header{background:var(--ink);color:white;padding:16px max(5vw,20px);display:flex;justify-content:space-between;align-items:center}header strong{font-size:22px;letter-spacing:-.04em}header span{font:13px 'IBM Plex Mono',monospace;color:#c8e0d7}main{max-width:1250px;padding:32px 5vw 52px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr);gap:4vw}aside{padding-top:4px}h1,h2,p{margin:0}#title:focus{outline:none}#title:focus-visible{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:.14em}#viewNote:not(:empty){padding:0 12px 9px;text-align:center;font-size:15px;font-weight:650}header strong{margin-right:7px}aside h2{font-size:17px}progress{width:100%;height:7px;accent-color:var(--green)}#meter{font-size:13px;color:var(--muted)}nav{margin:20px 0}button,select{font:inherit;color:inherit;cursor:pointer}button{border:1px solid var(--line);background:transparent;border-radius:5px;padding:8px 13px}button[disabled]{opacity:.4;cursor:default}nav button{display:flex;width:100%;text-align:left;align-items:baseline;gap:10px;font-size:14px;padding:8px 5px;border:0;border-radius:1px}nav button[aria-current=step]{background:#daeadb;color:#074f3c;font-weight:700}nav b{font:12px monospace;min-width:22px;text-align:center}a{color:var(--green);text-underline-offset:3px}#mobile{display:none}article{min-width:0}h1{font-size:clamp(32px,4.3vw,59px);letter-spacing:-.035em;line-height:1.04;font-weight:720;margin:8px 0 12px}#lead{max-width:66ch;font-size:18px;color:var(--muted)}figure{margin:20px 0 15px;background:var(--paper);border:1px solid var(--line);border-radius:9px;overflow:hidden}#pic{height:clamp(175px,24vw,275px);padding:12px 14px 0;display:grid;grid-template-rows:minmax(0,1fr);place-items:center}#pic svg{max-width:100%;height:100%;width:100%}figcaption{border-top:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:10px 13px;font-size:13px}figcaption button{padding:5px 9px;border-radius:4px;background:var(--bg)}figcaption button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}.diagram text{font:15px 'Inter',system-ui,sans-serif;fill:var(--ink)}.diagram .lab{font-weight:700}.diagram .small{font-size:12px}.diagram line,.diagram path,.diagram rect,.diagram ellipse{stroke-linecap:round;stroke-linejoin:round}.steps{padding-left:1.5em;margin:16px 0}.steps li{margin:6px 0;padding-left:4px}.steps li::marker{color:var(--green);font-weight:bold}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--green)}details p{margin:10px 0;max-width:76ch}.tablewrap{overflow-x:auto}table{border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px;border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:15px;flex-wrap:wrap}.bar label{cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:620;font-size:14px}.bar input{width:20px;height:20px;accent-color:var(--green)}header button{font-size:14px;color:white;border-color:#64807c}.bar button{margin-left:5px}button:hover{background:#e3ebe1}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #b75021;outline-offset:3px}.primary{color:white;background:var(--green);border-color:var(--green)}.primary:hover{background:#004b3c}#end{font-weight:650;color:var(--green);margin-top:8px}code{font-size:.9em;background:#e9eee6;padding:1px 4px;border-radius:3px}::selection{background:#c2e3c9}#saveNote{font-size:13px;color:var(--muted)}@media(max-width:760px){main{display:block;padding:16px}header{padding:12px 16px}aside{display:none}#mobile{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:10px}select{max-width:72%;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:4px}h1{margin-top:18px}#lead{font-size:16px}#pic{padding:4px;height:clamp(215px,43vw,245px);overflow-x:auto;justify-items:start}#pic .diagram{min-width:560px}figcaption{padding:8px}figure{margin:14px 0}.bar{align-items:flex-start}header span{font-size:11px}}
+
+#pic .cad path,#largePic .cad path{vector-effect:non-scaling-stroke;stroke-width:1.25px}
+#enlarge{margin-left:auto}.zoomscroll{overflow:auto}dialog{width:min(95vw,1100px);max-width:95vw;background:var(--bg);border:1px solid var(--line);border-radius:9px}dialog::backdrop{background:#102a2bcc}#largePic{width:100%;min-width:720px;height:400px;background:var(--paper);margin-top:10px}#largePic svg{width:100%;height:100%}
+
+#resources{display:flex;gap:12px;align-items:center}header button:hover{background:#284645}
+.resource{max-width:min(760px,96vw);max-height:90dvh;padding:0;color:var(--ink)}
+.resource>div{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.resource section{padding:0 20px 18px}.resource h3{margin:1.4em 0 .4em}.resource p{margin:.65em 0;overflow-wrap:anywhere}.resource pre{overflow:auto;background:var(--paper);padding:10px}.resource li{padding:3px 0}.resource pre code{white-space:pre}
+#mobileMeter{display:none}.tool-link{font-size:inherit;color:var(--green);text-decoration:underline;padding:0;border:0}
+@media(max-width:760px){header{flex-wrap:wrap;gap:8px}#resources{gap:6px}header button{padding:6px 8px}header span{display:block}#mobileMeter{display:block;font-size:13px;color:var(--muted);margin-top:5px}figcaption button{min-height:36px}#jump{min-width:0}.resource section{padding:0 12px 12px}}
+.route{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:1250px;margin:auto;padding:14px 5vw 0;font-size:14px}.route a[aria-current]{font-weight:700;color:var(--ink);text-decoration-thickness:3px}html[data-route=order] .wind-only,html:not([data-route=order]) .order-only,html:not([data-route=powered]) .powered-only,html:not([data-route=wind]) .crank-only{display:none}#quoteLinks:not([hidden]){margin:12px 0;display:flex;flex-wrap:wrap;gap:12px}
+#pic img,#largePic img{width:100%;height:100%;object-fit:contain}#kitLinks:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;font-size:15px}
+</style>
+<header><div><strong>OpenLM</strong> <span id="variant"></span></div><div id="resources"><button type="button" data-open="parts">Parts &amp; print files</button><button type="button" data-open="calibration">Calibration</button></div></header>
+<dialog class="resource" id="parts" aria-labelledby="partsTitle"><div><h2 id="partsTitle">Parts &amp; print files</h2><form method="dialog"><button type="submit">Close</button></form></div><section><!--PARTS--></section></dialog>
+<dialog class="resource" id="calibration" aria-labelledby="calTitle"><div><h2 id="calTitle">Calibration</h2><form method="dialog"><button type="submit">Close</button></form></div><section><!--CALIBRATION--></section></dialog>
+<noscript>Open <a href="ASSEMBLY.md">the assembly notes</a> and <a href="ELECTRONICS.md">the wiring and commissioning procedure</a>, or enable JavaScript for the interactive steps.</noscript>
+<nav class="route" aria-label="Choose a coil build"><span>Coil build</span><a id="poweredRoute" href="?coils=powered">Powered winder</a><a id="orderRoute" href="?coils=order">Purchased coils</a><a id="windRoute" href="?coils=wind">Hand winder</a></nav>
+<main><aside><h2>Assembly manual</h2><progress id="progress" value="0"></progress><div id="meter"></div><nav aria-label="Assembly steps"></nav></aside>
+<article><div id="mobile"><label for="jump">Assembly manual</label><select id="jump"></select></div><p id="mobileMeter"></p><h1 tabindex="-1" id="title">Assembly manual</h1><p id="lead"></p><p id="kitLinks" hidden><a href="mechanical/winder-print-kit.zip" download>Download winder STLs and quantities</a><a href="mechanical/winder-print-sheet.png">Print sheet</a><a href="mechanical/powered-winder.step">Assembly STEP</a></p><p id="quoteLinks" hidden><a href="coil-order.txt" download>Download coil specification</a><a href="https://infantron.net/infantron-enquiry-form/">Infantron Singapore enquiry</a><a href="https://www.jhcoils.com/self-supported-coils/">JHCOILS</a><a href="https://www.wiresun.com/product/product-31-212.html">WIRESUN</a></p><figure><div id="pic" role="img"></div><p id="viewNote" aria-live="polite"></p><figcaption id="views"></figcaption></figure><dialog id="zoom"><button id="closeZoom" type="button">Close drawing</button><div class="zoomscroll"><div id="largePic"></div></div></dialog><ol class="steps" id="actions"></ol><details id="more"><summary>Detailed procedure and measurements</summary><div id="detail"></div></details><div class="bar"><label><input id="done" type="checkbox">Mark step complete</label><div><button type="button" id="prev">← Back</button><button type="button" class="primary" id="next">Next step →</button></div></div><p id="end" role="status"></p><p id="saveNote"></p></article></main>
+<script>
+'use strict';
+const data=/*MANUAL_DATA*/null, d=data.dimensions;
+const mm=x=>Number(x.toFixed(3))+' mm', ohm=x=>x.toFixed(2)+' Ω';
+const steps=[
+['Check the printed parts','Dry-fit a bearing, an end mount and the carriage before printing the full set.',
+ ['Open Parts & print files for the STL quantities. Start with one tube end, one winder stand and one carriage. Dry-fit the tube, bearing and mounting screws before printing the remaining parts.',
+ 'Use PETG, 0.2 mm layers and four walls. Print the feet flat; clear the bores of support material.',
+ 'Check that a 13 mm tube slides through each end mount and the carriage screws enter the MGN12H block about 3 mm.'],
+ [['axis','Axis overview'],['support','Tube end'],['carriage','Carriage'],['winder','Winder overview']]],
+['Assemble the hand winder','The two bearing stands must share one spindle centerline.',
+ ['Fit one 608 bearing per stand. Pass the M8 rod through both bearings, set the stand centers 75 mm apart, then bolt the feet down.',
+ 'Fit the crank outside the first stand. Between stands, clamp the cheek–core–cheek stack with washers and nuts. Use the detailed assembly order below.',
+ 'Fit the rotating grip. Turn a full revolution; the spindle should turn freely without rubbing.'],
+ [['winder','Assembly'],['spindle','Spindle order'],['stand','Bearing stand'],['crank','Crank']]],
+['Set up the turn counter','A dry run catches missed counts before you use any copper.',
+ ['Load the winder firmware. Wire switch COM to XIAO GND and NO to D10. Mount the switch on its printed foot beside the crank so the arm closes it once per turn.',
+ 'Feed the wire through light felt tension and a smooth PTFE guide. Make 20 forward turns and verify 20 counts.',
+ 'Fit release film. Measure the finished core at Ø'+mm(d.bore_mm)+' and the width between cheeks at 6.25 mm. Leave a 100 mm start lead (S) through the slit. Zero the counter.'],
+ [['counter','Switch wiring'],['cassette','Winding cassette'],['core','Core']]],
+['Wind the first coil','Make and measure one good coil before repeating it five times.',
+ ['Mark the face that will point toward slot 6. Viewed from that face, the wire runs counterclockwise from S toward F. Wind '+d.turns+' turns. Reverse the guide at each cheek and keep the crank turning the same way.',
+ 'Apply thin electrical epoxy between layers. Leave a 100 mm finish lead (F). Let the coil cure. Draw the spindle out to free the cassette, then take off a cheek and push the core out.',
+ 'Measure the finished bore and width. Target '+ohm(d.coil_r)+' per coil at room temperature. Check tube clearance, then make five matching coils.'],
+ [['turns','Layer traverse'],['cassette','Cassette'],['coil','Released coil']]],
+['Connect the six coils','Keep the same face of every coil pointing toward the same end of the shaft.',
+ ['Number the coils 1–6 from left to right. Use '+mm(d.pitch-6.25)+' nominal shims for '+mm(d.pitch)+' center spacing. Tack and check alignment before bonding.',
+ 'Select A, B or C in the diagram. Label the first S lead shown with its phase letter. Leave the driver disconnected. Join the two F leads for each branch. Join S3, S5 and S1 into one insulated neutral.',
+ 'Measure A–B, B–C and A–C. Expect about '+ohm(4*d.coil_r)+'. Investigate more than 5% spread. Insulate the joints and keep leads clear of the bore.'],
+ [['phaseA','Phase A'],['phaseB','Phase B'],['phaseC','Phase C'],['stack','Coil stack']]],
+['Build the magnet shaft','Rehearse the fork and pusher handoff with wooden blanks. The magnets repel at every joint.',
+ ['Cut the tube to '+mm(d.tube)+'. Deburr. Prepare two 18 mm plugs and drill the 2 mm retaining-pin holes before loading. Fit and pin the first plug.',
+ 'Wear eye protection. Mark the pinned end as the coil-1 end. Insert the first magnet south face first. Alternate the remaining magnets so neighboring faces are N–N, then S–S. Use slow epoxy and a guided pusher.',
+ 'Keep the stack captive with the retaining fork during every pusher change. Stop if the fixture shifts. Clamp the final plug while pinning it, cure, file the pins flush and check straightness.'],
+ [['poles','Pole orientation'],['gate','Loading fixture'],['plug','End retention']]],
+['Mount the rail and mover','Set the shaft through the coil before fastening the end supports.',
+ ['Center the '+mm(d.rail_mm)+' rail on the '+mm(d.base)+' base. Transfer its holes and bolt it straight. Mount the carriage to the block.',
+ 'Thread the shaft through the coil and end supports. Position the supports '+mm(d.support_spacing)+' apart. Use three removable shims to center the coil; strap it to the cradle and remove the shims.',
+ 'Fit stops and strain relief. Move the carriage by hand over ±'+mm(d.travel_mm/2)+'. Check near each end and at center. Correct any rubbing. With the leads disconnected, verify open circuit from each phase to the installed shaft and rail.'],
+ [['axis','Assembled'],['rail','Carriage on rail'],['clearance','Bore clearance']]],
+['Align the optical scale','The reader moves with the carriage. The strip stays on the base.',
+ ['Mount the EM1 with its labelled detector side facing outward and its pins down over the notch in the pad. Use two M2.5 bolts on 20.96 mm centers. Plug the cable in through the notch.',
+ 'Thread the strip through the reader. Set the track center 4.77 mm above the mounting-hole center and the detector-side gap to 0.51 mm nominal.',
+ 'Clip the inactive tails to the towers with gentle tension. Move the carriage through its full travel by hand. With the bridge disconnected, check for comparable A–B and B–C back EMF when moving by hand.'],
+ [['encoder','Reader alignment'],['carriage','Reader mounting wall']]],
+['Wire the controller','Leave the 12 V motor supply disconnected while building the harness.',
+ ['Connect D0, D1, D3 to IN1, IN2, IN3. Connect D8 to EN with a 10 kΩ pulldown. Join the logic and power grounds.',
+ 'Feed the EM1 from USB 5 V. Route its A/B outputs through the 3.3 V SN74LVC245AN buffer to D4/D5. Use the buffer pin assignments in the detailed procedure.',
+ 'Wire A/B/C to M1/M2/M3. Put a 1 A fuse and DC disconnect in the +12 V line. Fit the polarized 470 µF bus capacitor at the driver.'],
+ [['pwm','Drive signals'],['buffer','Encoder signals'],['power','Motor power']]],
+['Check the encoder scale','Verify displacement independently before energizing the motor.',
+ ['With motor power off, unplug any winder wiring from the XIAO and flash the xiao firmware. Connect the indicator clamp to the same rigid base and align the spindle parallel to travel.',
+ 'Keep the motor bus off. Give the indicator 1–2 mm of preload, record the start count and move 12.70 mm farther. Expect a change of about 300 counts in magnitude. Return to zero and repeat near each end.',
+ 'For a recorded fit, follow the calibration guide and take the nine forward-and-return indicator readings. Remove the gauge before powered alignment.'],
+ [['scale','Travel check'],['encoder','Reader alignment']]],
+['Run the first powered jog','Use an unloaded, horizontal axis with the disconnect within reach.',
+ ['Remove the indicator. Center the carriage with 30 mm clear on each side. Set the supply to 12 V and 0.3 A bus limit. At power-up the motor should stay disengaged.',
+ 'Type the lowercase letter a once in the axis serial monitor. The field ramps up, sweeps 4 mm and returns, with a short back-and-forth shake after each move. If it stops early, the monitor prints the reason. Open the disconnect if the mover hits a stop or sticks.',
+ 'In hold mode, the + and - keys request 1 mm jogs within ±5 mm. Let each one settle before the next. Send ! to disable. Arming expires after 15 seconds. Record direction and return error.'],
+ [['sweep','Alignment sequence'],['axis','Axis overview']]]
+];
+</script>
+<script>
+const requested=new URLSearchParams(location.search).get('coils');
+const route=['wind','order'].includes(requested)?requested:'powered';
+document.documentElement.dataset.route=route;
+document.getElementById(route+'Route').setAttribute('aria-current','page');
+if(route==='powered'){
+ steps.splice(0,4,
+ ['Print the powered coil winder','One fixture uses eight STL files and twelve printed pieces.',
+  ['Download the winder print kit for this profile. Quantities are marked on the sheet and in the ZIP.',
+   'Print one slide and rod support first. Check the Ø6 mm rods move freely in the slide and locate securely in the support.',
+   'Print the remaining pieces in PETG at 0.2 mm layers, four walls and at least 35% infill. For the axis itself also print two tube ends, one carriage, two scale towers and the indicator clamp. Check that a 13 mm tube slides through each tube end.'],
+  [['sheet','Print quantities'],['powered','Assembled fixture'],['slide','Wire slide']]],
+ ['Fit the spindle and wire guide','Transfer hole positions from the fixture onto a flat 260 × 180 mm board.',
+  ['Set the spindle stands 75 mm apart. Clamp the cassette and index cam to the M8 spindle. Leave the crank off.',
+   'Set the traverse screw 62 mm beside the spindle. Fit the 6 mm rods, captured M5 nut, PTFE guide and couplers as detailed below.',
+   'Align both motors, set the roller switch to close once per turn and check that the shafts turn freely. Fit the drive guard.'],
+  [['powered','Assembly'],['drive','Motor foot'],['supportRods','Rod support'],['switchFoot','Switch foot']]],
+ ['Wire the two stepper drivers','The XIAO controls one motor for rotation and one for wire placement.',
+  ['Isolate 12 V. Wire the two full-step A4988 carriers, common ground, index switch and latching stop according to the wiring table below.',
+   'Set driver current limits, flash powered_winder and check the switch states with the ? serial command.',
+   'Mark the cam start and guide start. Check the physical disconnect before loading wire.'],
+  [['powered','Fixture'],['slide','Wire guide']]],
+ ['Dry-run and wind each coil','Use the profile target of '+d.turns+' turns. The fixture pauses every 16 turns.',
+  ['With an empty cassette, set both start marks and send t. Verify the 5.625 mm guide excursion at 16 turns, then send n and verify the return at 32.',
+   'Release and re-zero. Check the finished core at Ø'+mm(d.bore_mm)+'. Load the S lead, check winding sense and send g. Inspect and bond each paused layer before sending n.',
+   'At Done, secure F, release with ! and cut power. Cure, draw the spindle out to free the cassette, and check the first coil against the shaft and cradle. Aim for '+ohm(d.coil_r)+' per coil before making five more.'],
+  [['turns','Layer traverse'],['cassette','Cassette'],['coil','Released coil']]]
+ );
+ const powered=data.poweredDetails;
+ powered[0]+='<h3>Check the axis parts</h3>'+data.fitCheck;
+ powered[3]+='<h3>Release and measure the coil</h3>'+data.coilCheck;
+ data.details.splice(0,4,...powered);
+}
+if(route==='order'){
+ const purchased=[
+  ['Order six finished coils','Download the specification for this profile and request a prototype quote.',
+   ['Ask Infantron whether they can supply this bobbinless coil as one sample plus five after approval. Request the total in SGD delivered to Singapore, including tooling and any GST. JHCOILS and WIRESUN also take custom coil enquiries.',
+    'Print the carriage while waiting. Check the sample on the 13 mm shaft tube and in the cradle. Measure bore, outside diameter, width and cold resistance against the specification.',
+    'Before approving the batch, confirm both leads and the dotted face match the supplier drawing. Check and label all six on arrival.'],
+   [['coil','Finished coil'],['clearance','Shaft clearance']]],
+  ['Check the printed axis parts','Print the shaft supports, carriage, scale towers and indicator clamp.',
+   ['Print two tube ends, one carriage, two scale towers and one indicator clamp. Use PETG with four walls and 0.2 mm layers.',
+    'Dry-fit the tube in both supports. Check that the carriage screws enter the block about 3 mm without bottoming.',
+    'Keep the dotted faces of all six delivered coils pointing toward slot 6 for the following wiring step.'],
+   [['axis','Axis overview'],['support','Tube end'],['carriage','Carriage']]]
+ ];
+ steps.splice(0,4,...purchased);
+ data.details.splice(0,4,data.purchasedDetails,data.purchasedDetails);
+}
+const ink='#213e40', teal='#00634f', copper='#ad542b', pale='#c7dbc9';
+const line=(x,y,u,v,color=ink,w=2)=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${w}"/>`;
+const rect=(x,y,w,h,fill,stroke=ink,rx=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+const label=(x,y,t,cl='lab')=>`<text x="${x}" y="${y}" text-anchor="middle" class="${cl}">${t}</text>`;
+const arrow=(x,y,u,v)=>`<path d="M${x},${y} L${u},${v}" stroke="${teal}" stroke-width="3" marker-end="url(#arrow)"/>`;
+const box=(x,y,w,a,b)=>rect(x,y,w,56,'#fafbf7')+label(x+w/2,y+23,a)+label(x+w/2,y+43,b,'small');
+const phaseWiring=[[6,3],[2,5],[4,1]];
+function diagram(key){
+ let s='';
+ if(key==='spindle'){
+   s+=line(40,117,640,117,ink,6);
+   for(const [x,w,h,fill] of [[63,12,90,copper],[143,24,54,pale],[274,9,59,teal],[306,44,29,copper],[374,9,59,teal],[530,24,54,pale]])s+=rect(x,117-h/2,w,h,fill);
+   s+=label(70,190,'Crank')+label(157,76,'608')+label(330,185,'Cheek · core · cheek')+label(542,76,'608')+arrow(230,117,262,117)+arrow(433,117,393,117);
+ }else if(key==='turns'){
+   s+=rect(105,75,18,115,pale)+rect(552,75,18,115,pale)+rect(124,145,426,32,'#d6dfd8');
+   for(let r=0;r<2;r++)for(let i=0;i<16;i++)s+=`<circle cx="${137+i*26.7}" cy="${133-r*23}" r="11" fill="#d99361" stroke="${copper}" stroke-width="2"/>`;
+   s+=arrow(147,72,525,72)+arrow(525,44,147,44)+label(337,214,d.turns+' turns · 6 coils')+label(338,166,'Mandrel','small');
+ }else if(key.startsWith('phase')){
+   const idx='ABC'.indexOf(key.slice(-1)), [a,b]=phaseWiring[idx];
+   s+=label(340,37,'Side view · coil numbers along the shaft');
+   ['C−','B+','A−','C+','B−','A+'].forEach((t,i)=>{const x=67+i*92,on=i+1===a||i+1===b;s+=rect(x,58,79,53,on?'#f0ba95':'#e0e5de',on?copper:'#81938b')+label(x+39,82,t)+label(x+39,101,'slot '+(i+1),'small');});
+   s+=box(25,152,110,'M'+(idx+1),'phase '+'ABC'[idx])+box(185,152,115,'Coil '+a,'S'+a+' → F'+a)+box(370,152,115,'Coil '+b,'F'+b+' → S'+b)+box(554,152,103,'Neutral','S1 + S3 + S5')+arrow(141,180,177,180)+arrow(306,180,362,180)+arrow(491,180,546,180);
+ }else if(key==='poles'){
+   s+=label(340,48,'Adjacent faces repel')+line(38,88,642,88)+line(38,157,642,157);
+   for(let i=0;i<6;i++){const x=57+i*94;s+=rect(x,97,90,51,i%2?pale:'#efd0b5')+label(x+17,129,i%2?'N':'S')+label(x+72,129,i%2?'S':'N');}
+   s+=label(340,193,d.count+' magnets · Ø12 × '+mm(d.magnet_length_mm))+label(340,217,'First six shown · pinned end at left, model axis increases to the right','small');
+ }else if(key==='gate'){
+   s+=label(340,38,'Retain the stack before withdrawing the pusher');
+   s+=line(60,93,335,93)+line(60,153,335,153)+line(360,93,540,93)+line(360,153,540,153);
+   s+=rect(83,99,245,48,pale)+label(204,128,'Magnet stack');
+   s+=rect(337,79,14,33,'#d6ae77')+rect(337,137,14,31,'#d6ae77')+rect(329,114,250,20,'#dbc5a5')+arrow(626,124,585,124);
+   s+=label(200,188,'Pinned shaft tube')+label(345,211,'Sliding fork')+label(477,188,'Entry guide')+label(565,71,'Clamped pusher');
+ }else if(key==='plug'){
+   s+=rect(87,89,500,63,'#d7e1da')+rect(89,98,119,45,'#d9bf96')+rect(209,98,340,45,pale)+rect(140,74,9,92,'#c09056')+label(146,49,'Ø2 brass pin')+label(146,204,'18 mm plug')+label(396,126,'Magnet stack')+label(398,195,'Tube cut · '+mm(d.tube));
+ }else if(key==='clearance'){
+   for(const [r,fill] of [[66,'#e9b693'],[43,'#fff'],[38,'#b7c9c2']])s+=`<circle cx="202" cy="122" r="${r}" fill="${fill}" stroke="${ink}" stroke-width="2"/>`;
+   s+=line(243,121,340,88)+label(460,90,'Ø'+mm(d.bore_mm)+' coil bore')+line(224,146,343,152)+label(453,158,'Ø13 mm shaft')+label(340,217,mm((d.bore_mm-13)/2)+' radial clearance before alignment errors');
+ }else if(key==='encoder'){
+   s+=rect(103,85,132,97,pale)+rect(112,101,114,17,'#f8f9f4')+line(67,109,275,109,copper,4)+label(170,61,'Reader · end view')+label(173,205,'Mount connector down');
+   s+=line(258,109,335,86)+label(469,89,'0.51 mm detector-side gap')+label(469,144,'4.77 mm track center')+label(469,167,'above the mounting-hole center','small');
+ }else if(key==='scale'||key==='sweep'){
+   const vals=key==='scale'?[0,2.5,5,7.5,10,12.7]:[0,1,2,3,4];
+   s+=line(110,125,570,125,ink,4);
+   vals.forEach(v=>{const x=110+460*v/vals.at(-1);s+=line(x,112,x,140)+label(x,164,v+' mm')});
+   s+=arrow(118,76,562,76)+arrow(562,203,118,203)+label(340,48,key==='scale'?'12.70 mm travel · expect 300 counts':'Alignment · 4 mm commanded sweep');
+ }else{
+   const chains={
+    counter:[['Microswitch','COM / NO'],['XIAO','GND / D10'],['USB serial','20 turns = 20 counts']],
+    pwm:[['XIAO','D0 / D1 / D3'],['Mini v2.3','IN1 / IN2 / IN3'],['Coil stack','M1 / M2 / M3']],
+    buffer:[['EM1 · 5 V','A / B outputs'],['SN74LVC245AN','3.3 V logic supply'],['XIAO','D4 / D5 inputs']],
+    power:[['12 V supply','limit 0.3 A for jog'],['1 A fuse','then DC disconnect'],['Mini VCC','470 µF to ground']]};
+   chains[key].forEach(([a,b],i)=>{s+=box(20+i*225,90,188,a,b);if(i<2)s+=arrow(211+i*225,118,239+i*225,118);});
+   s+=label(340,190,{counter:'One contact closure per forward crank revolution',pwm:'D8 → EN   ·   common ground across boards',buffer:'Buffer A1/A2 → B1/B2   ·   verify logic levels before connection',power:'Switch the positive lead   ·   observe capacitor polarity'}[key],'small');
+ }
+ return '<svg class="diagram" viewBox="0 0 680 250" aria-hidden="true"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="'+teal+'" stroke-width="1.4"/></marker></defs>'+s+'</svg>';
+}
+const el=id=>document.getElementById(id);
+const key=({powered:'openlm-powered-v1-',wind:'openlm-manual-v1-',order:'openlm-purchased-v1-'})[route]+JSON.stringify([d.travel_mm,d.rail_mm,d.magnet_length_mm,d.bore_mm,d.turns,d.axis_height_mm]);
+let step=0, complete=new Set(), view=0;
+function restore(text){const saved=JSON.parse(text);if(!saved)return;if(Number.isInteger(saved.step)&&steps[saved.step])step=saved.step;complete=new Set(saved.complete.filter(i=>Number.isInteger(i)&&steps[i]));}
+try{restore(localStorage.getItem(key));}catch{}
+// Another tab saved progress: take its ticks, keep this tab's step.
+window.addEventListener('storage',e=>{if(e.key!==key)return;const here=step;try{restore(e.newValue);}catch{return}step=here;draw();});
+function save(){try{localStorage.setItem(key,JSON.stringify({step,complete:[...complete]}));}catch{el('saveNote').textContent='This browser keeps progress only while the manual is open.';}}
+function btn(text,click){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=click;return b;}
+function showView(i){
+ view=i;const [key,name]=steps[step][3][i];el('pic').innerHTML=key==='sheet'?'<img src="mechanical/winder-print-sheet.png" alt="Quantities and isometric views of the eight powered winder print files">':data.views[key]||diagram(key);
+ if(data.views[key]){
+   const svg=el('pic').querySelector('svg'), ns='http://www.w3.org/2000/svg';
+   const outer=document.createElementNS(ns,'g'), inner=document.createElementNS(ns,'g');
+   inner.append(...Array.from(svg.children));outer.append(inner);svg.append(outer);
+   const raw=outer.getBBox();
+   if(['support','carriage'].includes(key)||(['axis','rail','stack'].includes(key)&&raw.height>raw.width))inner.setAttribute('transform','rotate(72)');
+   const b=outer.getBBox(), pad=Math.max(b.width*.04,b.height*.08);
+   svg.setAttribute('viewBox',[b.x-pad,b.y-pad,b.width+2*pad,b.height+2*pad].join(' '));svg.classList.add('cad');
+ }
+ el('pic').setAttribute('aria-label',steps[step][0]+'. '+name+' diagram.');
+ let note='';
+ if(key.startsWith('phase')){
+   const phase='ABC'.indexOf(key.slice(-1)),[first,second]=phaseWiring[phase];
+   note='M'+(phase+1)+' to S'+first+' · F'+first+' to F'+second+' · S'+second+' to neutral';
+ }
+ el('viewNote').textContent=note;
+ [...el('views').querySelectorAll('button[data-view]')].forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));});
+}
+function draw(){
+ const [title,lead,actions,views]=steps[step];
+ el('quoteLinks').hidden=route!=='order'||step!==0;el('kitLinks').hidden=route!=='powered'||step>3;
+ el('variant').textContent=d.travel_mm+' mm axis  /  '+d.turns+' turns';el('title').textContent=title;el('lead').textContent=lead;
+ el('progress').max=steps.length;el('progress').value=complete.size;el('progress').setAttribute('aria-label','Completed steps');
+ el('meter').textContent=complete.size+' of '+steps.length+' steps complete';el('jump').value=step;el('mobileMeter').textContent=el('meter').textContent;
+ el('actions').replaceChildren(...actions.map(a=>{const li=document.createElement('li');li.textContent=a;return li}));
+ el('detail').innerHTML=data.details[step]+(step>=steps.length-2?'<p><button class="tool-link" data-open="calibration">Open calibration tools and measurements</button></p>':'');
+ el('views').replaceChildren(...views.map((v,i)=>{const b=btn(v[1],()=>showView(i));b.dataset.view=i;return b;}));
+ const enlarge=btn('Enlarge ↗',()=>{el('largePic').innerHTML=el('pic').innerHTML.replaceAll('id="arrow"','id="zoomArrow"').replaceAll('url(#arrow)','url(#zoomArrow)');el('zoom').setAttribute('aria-label',views[view][1]);el('zoom').showModal();});enlarge.id='enlarge';el('views').append(enlarge);
+ showView(view);el('done').checked=complete.has(step);el('prev').disabled=step===0;
+ el('next').textContent=step===steps.length-1?'Review progress':'Next step →';
+ const nav=document.querySelector('aside nav');nav.replaceChildren(...steps.map((s,i)=>{const b=btn('',()=>go(i));const n=document.createElement('b');n.textContent=complete.has(i)?'✓':String(i+1).padStart(2,'0');b.append(n,document.createTextNode(s[0]));if(i===step)b.setAttribute('aria-current','step');if(complete.has(i))b.setAttribute('aria-label',s[0]+', complete');return b;}));
+ el('end').textContent=complete.size===steps.length?'All assembly steps checked.':'';
+}
+function go(i){step=i;view=0;el('more').open=false;save();draw();el('title').focus({preventScroll:true});window.scrollTo(0,0);}
+steps.forEach((s,i)=>{el('jump').add(new Option((i+1)+' / '+steps.length+' · '+s[0],i));});
+document.addEventListener('click',e=>{const trigger=e.target.closest('[data-open]');if(trigger){const dialog=el(trigger.dataset.open);dialog.showModal();dialog.scrollTop=0;}});
+el('closeZoom').onclick=()=>el('zoom').close();
+el('jump').onchange=e=>go(Number(e.target.value));el('prev').onclick=()=>go(step-1);
+el('next').onclick=()=>{if(step<steps.length-1)go(step+1);else{const pending=steps.findIndex((_,i)=>!complete.has(i));if(pending>=0){go(pending);el('end').textContent='First unchecked step.';}else el('end').textContent='All assembly steps checked.';}};
+el('done').onchange=e=>{if(e.target.checked)complete.add(step);else complete.delete(step);save();draw()};draw();
+</script></html>

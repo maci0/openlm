@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 112" width="430" height="112" role="img" aria-label="openlm">
+  <title>openlm</title>
+  <g transform="translate(4 4) scale(0.40625)">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d242e"/>
+      <stop offset="100%" stop-color="#0e1218"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.38"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="14" y="14" width="228" height="228" rx="54" fill="url(#tile)"/>
+  <rect x="14" y="14" width="228" height="228" rx="54" fill="url(#glow)"/>
+  <rect x="15.5" y="15.5" width="225" height="225" rx="52.5" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
+  <!-- Linear motor copper coil windings + sliding rail -->
+  <line x1="48" y1="128" x2="208" y2="128" stroke="#94a3b8" stroke-width="14" stroke-linecap="round"/>
+  <g fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round">
+    <path d="M84 84 V172"/>
+    <path d="M114 84 V172"/>
+    <path d="M144 84 V172"/>
+    <path d="M174 84 V172"/>
+  </g>
+  <rect x="74" y="96" width="110" height="64" rx="12" fill="none" stroke="#38bdf8" stroke-width="6"/>
+
+  </g>
+  <text x="128" y="75" font-family="system-ui, sans-serif" font-size="56" letter-spacing="-1.2"><tspan font-weight="400" fill="#cbd5e1">Open</tspan><tspan font-weight="750" fill="#fbbf24">LM</tspan></text>
+</svg>

@@ -1,0 +1,19 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+C_AVDD,-2.54mm,9.14mm,Top,180
+C_AVDD1,-14.22mm,12.83mm,Top,270
+C_CP,-15.37mm,7.75mm,Top,270
+C_FLY,-13.59mm,9.4mm,Top,270
+C_VM1,-13.21mm,3.94mm,Top,90
+C_VM2,-15.88mm,2.79mm,Top,90
+C_VREF,-3.56mm,16.38mm,Top,270
+D2,-3.68mm,3.81mm,Top,90
+LED1,-19.18mm,1.91mm,Top,90
+R3,-1.91mm,3.94mm,Top,270
+R5,-21.84mm,3.05mm,Top,0
+R_BK,-15.88mm,11.3mm,Top,90
+R_DRVOFF,-0.89mm,12.07mm,Top,270
+R_DV1,-19.94mm,16.76mm,Top,0
+R_DV2,-19.3mm,19.3mm,Top,90
+R_FLT,-2.54mm,6.6mm,Top,0
+R_MODE,-3.94mm,13.84mm,Top,180
+U2,-9.4mm,9.4mm,Top,0

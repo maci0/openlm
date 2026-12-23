@@ -1,0 +1,25 @@
+OpenLM | Prototype winding quotation | 150 mm travel
+
+Please quote six identical round self-supporting air-core coils, supplied loose.
+Quote one first article and five more after sample approval (six total).
+Delivery destination: Singapore. Please quote in SGD if possible, or identify the currency.
+Please itemise tooling, the sample, the remaining five, delivery and any GST included. State minimum order and lead times.
+
+Per finished coil, after bonding and cure
+  Turns                 249 exactly, one continuous winding
+  Wire                  Round enamelled copper, 0.33–0.335 mm bare, 0.375 mm maximum over insulation and bond coat
+  Clear inside diameter 14.25 mm target, +0.15 / -0.00 mm
+  Outside diameter      26.25 mm nominal, propose tolerance within ±0.40 mm including bond material
+  Axial width           6.25 mm nominal, propose tolerance within ±0.10 mm
+  Construction          Self-bonding wire or electrically insulating impregnation. Remove winding tooling after cure.
+  Leads                 Two insulated flying tails, at least 100 mm free each, labelled S (start) and F (finish).
+                        Route both tails outward, keeping the bore and stacking faces clear.
+  Winding sense         Mark one axial face with a dot. Viewed from the dotted face, following the wire from S
+                        toward F runs counterclockwise around the bore. Use the same marking on every coil.
+  DC resistance         Approximately 3.22 ohms per winding near room temperature before lead allowance.
+                        Measure all units at the same temperature and report temperature, test points and resistance.
+                        Request (max - min) / mean resistance within 5% for the set.
+
+Please confirm attainable tolerances and any deviations before manufacture. Provide a winding-direction sketch,
+wire and bonding-system specifications and a first-article inspection showing ID, maximum OD, width and resistance.
+The buyer will check that the sample clears a 13 mm OD tube and fits the 27.40 mm cradle before accepting the batch.

@@ -1,0 +1,16 @@
+{
+  "position_mm": 0.0,
+  "phase_peak_A": 1.0,
+  "electrical_angle_deg": 0.0,
+  "phase_currents_A": [
+    1.0,
+    -0.4999999999999998,
+    -0.5000000000000004
+  ],
+  "remanence_T": 1.3,
+  "grid_spacing_mm": {
+    "axial": 1,
+    "transverse": 0.5
+  },
+  "coil_refinement_witness_difference_T": 3.9824080642056314e-06
+}

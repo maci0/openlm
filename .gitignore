@@ -1,0 +1,12 @@
+__pycache__/
+.ruff_cache/
+.venv/
+.scratch/
+.playwright-mcp/
+.pio/
+builds/
+_site/
+# Archives of this repository and of a generated package
+/releases/
+# Its own repository: https://github.com/maci0/openlm-twin
+/twin/

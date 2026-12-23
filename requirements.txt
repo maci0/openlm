@@ -1,0 +1,6 @@
+cadquery==2.8.0
+trimesh==5.2.2
+magpylib==6.3.0
+numpy==2.5.5
+matplotlib==3.11.2
+scipy==1.18.1
